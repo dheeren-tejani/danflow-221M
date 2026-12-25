@@ -1,0 +1,93 @@
+[project]
+name = "danflow-221m"
+version = "0.1.0"
+description = "DanFlow-221M: A 221M-parameter Flow Matching diffusion model trained from scratch on Danbooru with Multi-AR fine-tuning, Diffusion-NFT RL, SCFM distillation, and TensorRT deployment."
+readme = "README.md"
+license = "Apache-2.0"
+authors = [
+    { name = "Dheeren Tejani", email = "dheerennntejani@gmail.com" },
+]
+requires-python = ">=3.12,<3.13"
+
+# Core dependencies needed to run inference and load checkpoints
+dependencies = [
+    "torch>=2.14.0",
+    "torchvision>=0.29.0",
+    "diffusers>=0.42.0",
+    "transformers>=5.21.0",
+    "safetensors>=0.8.0",
+    "bitsandbytes>=0.50.0",
+    "huggingface-hub>=2.3.0",
+    "numpy>=2.5.0",
+    "pillow>=12.3.0",
+    "pyyaml>=6.0.0",
+    "tqdm>=4.70.0",
+    "rich>=15.0.0",
+]
+
+[project.optional-dependencies]
+# FastAPI backend server
+server = [
+    "fastapi>=0.166.0",
+    "uvicorn[standard]>=0.56.0",
+    "pydantic>=2.14.0",
+    "pydantic-settings>=2.16.0",
+]
+
+# ONNX export & TensorRT engine building/inference
+trt = [
+    "tensorrt>=11.5.0",
+    "onnx>=1.23.0",
+    "onnxscript>=0.7.0",
+]
+
+# Pretraining, fine-tuning, RL, SCFM, data prep, and plotting
+train = [
+    "accelerate>=1.15.0",
+    "matplotlib>=3.11.0",
+    "pandas>=3.0.0",
+    "scipy>=1.17.0",
+    "scikit-learn>=1.9.0",
+    "opencv-contrib-python>=4.11.0",
+    "dghs-imgutils>=0.19.0",
+    "psutil>=7.2.0",
+    "onnxruntime-gpu>=1.31.0",
+]
+
+# Convenience extra to install everything at once
+all = [
+    "danflow-221m[server,trt,train]",
+]
+
+[project.urls]
+Repository = "https://github.com/dheeren-tejani/danflow-221M"
+"Model Weights" = "https://huggingface.co/dheeren-tejani/danflow-221M"
+
+[project.scripts]
+# Update "backend.main:main" to match your actual server entrypoint file and function
+danflow-serve = "backend.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend", "trt"]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu130", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]
+torchvision = [
+    { index = "pytorch-cu130", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv]
+override-dependencies = [
+    "numpy>=2.5.0",
+]

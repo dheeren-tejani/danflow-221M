@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #08080A;
+  --color-surface: #101013;
+  --color-elevated: #16161B;
+  --color-surface-hover: #1D1D24;
+  --color-hairline: #222228;
+  --color-border-hover: #32323B;
+
+  --color-ink-primary: #F4F1EA;
+  --color-ink-secondary: #A8A49B;
+  --color-ink-muted: #827F78;
+
+  --color-accent: #D4AF6A;
+  --color-accent-hover: #E3C282;
+  --color-ready: #6AB88A;
+  --color-danger: #D97777;
+  --color-danger-bg: #241618;
+  --color-danger-bg-hover: #2F1C1F;
+  --color-danger-ink: #F0B4B4;
+}
+
+:root {
+  --bg-vignette: #15151A;
+  --border-panel: rgba(244, 241, 234, 0.085);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-canvas);
+  color: var(--color-ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.studio-canvas {
+  background: radial-gradient(circle at 50% 42%, var(--bg-vignette) 0%, var(--color-surface) 74%);
+}
+
+.bento-panel {
+  border: 1px solid var(--border-panel);
+  box-shadow: inset 0 1px 0 0 rgba(244, 241, 234, 0.03);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision darkroom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 241, 234, 0.12);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(244, 241, 234, 0.22);
+}
+
+/* Custom precision range slider */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+input[type="range"].studio-slider::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--color-accent) 0%,
+    var(--color-accent) var(--fill, 50%),
+    var(--color-hairline) var(--fill, 50%),
+    var(--color-hairline) 100%
+  );
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -5px;
+  border-radius: 9999px;
+  background: var(--color-ink-primary);
+  border: 1.5px solid var(--color-canvas);
+  box-shadow: 0 0 0 1px rgba(244, 241, 234, 0.18);
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+input[type="range"].studio-slider:hover::-webkit-slider-thumb,
+input[type="range"].studio-slider:focus-visible::-webkit-slider-thumb {
+  background: var(--color-accent);
+  transform: scale(1.12);
+}
+
+input[type="range"].studio-slider::-moz-range-track {
+  height: 3px;
+  border-radius: 9999px;
+  background: var(--color-hairline);
+}
+
+input[type="range"].studio-slider::-moz-range-progress {
+  height: 3px;
+  border-radius: 9999px;
+  background: var(--color-accent);
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: var(--color-ink-primary);
+  border: 1.5px solid var(--color-canvas);
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+/* Remove native numeric spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Viewport-fit 2x2 grid sizing across all 5 aspect ratio buckets */
+.stage-grid-shell {
+  width: 100%;
+  max-width: 720px;
+  transition: width 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (min-width: 1024px) {
+  .stage-grid-shell {
+    width: min(100%, calc((100dvh - 148px) * var(--stage-ratio, 0.7778)));
+    max-width: 1120px;
+  }
+}
+
+/* Accurate step progress bar interpolation */
+.progress-fill {
+  transform-origin: left center;
+  transition: transform 140ms linear;
+}
+
+@keyframes indeterminate-slide {
+  0% {
+    transform: translateX(-100%) scaleX(0.35);
+  }
+  50% {
+    transform: translateX(65%) scaleX(0.5);
+  }
+  100% {
+    transform: translateX(220%) scaleX(0.35);
+  }
+}
+
+.progress-indeterminate {
+  animation: indeterminate-slide 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Subtle active perimeter highlight while denoising */
+@keyframes active-perimeter {
+  0%,
+  100% {
+    border-color: rgba(212, 175, 106, 0.24);
+  }
+  50% {
+    border-color: rgba(212, 175, 106, 0.56);
+  }
+}
+
+.card-denoising {
+  animation: active-perimeter 1.8s ease-in-out infinite;
+}
+
+/* Minimal dark skeleton shimmer when live preview is OFF */
+@keyframes dark-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.preview-off-skeleton {
+  background: linear-gradient(110deg, #101013 32%, #1B1B21 48%, #101013 64%);
+  background-size: 220% 100%;
+  animation: dark-shimmer 2.1s linear infinite;
+}
+
+/* Touch device affordance */
+.touch-action-btn {
+  display: none;
+}
+@media (hover: none) {
+  .touch-action-btn {
+    display: inline-flex;
+  }
+  .desktop-hover-overlay {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-grid-shell,
+  .progress-fill,
+  .progress-indeterminate,
+  .card-denoising,
+  .preview-off-skeleton {
+    animation: none !important;
+    transition: none !important;
+  }
+}

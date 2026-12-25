@@ -1,0 +1,29 @@
+# Python Envs
+image-gen/
+venv/
+
+# Checkpoints and logs
+model/
+trt/trt_model/
+logs/
+
+# Local Outputs
+outputs/
+temp_outputs/
+
+# Cache
+__pycache__/
+.cache/
+
+# local stuff
+notes.txt
+prompts.txt
+novel_prompts.json
+tags.jsonl
+local/
+frontend/node_modules
+
+# Envs
+frontend/.env
+backend/.env
+metadata/.env
