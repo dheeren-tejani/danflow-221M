@@ -8,7 +8,7 @@ No pretrained diffusion backbone. No runtime CLIP text encoder. Just random weig
 * **Pretraining Dataset (Public):** [Hugging Face — dheeren-tejani/dit_latents](https://huggingface.co/datasets/dheeren-tejani/dit_latents)
 * **License:** [Apache-2.0](LICENSE)
 
-![danflow-221M 5-Bucket Showcase](https://huggingface.co/dheeren-tejani/danflow-221M/blob/main/showcase.png)
+![danflow-221M 5-Bucket Showcase](showcase.png)
 *Curated outputs across all five aspect-ratio buckets (`50` Euler steps, `cfg=4.5`, `time_shift=1.5`, with negative prompting).*
 
 ---
